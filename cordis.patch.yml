@@ -1,0 +1,64 @@
+# Dekport Guard bundle patch: mounts the masking plugin into a dsh profile.
+#
+# Установка: Settings -> Plugins (или `dsh plugin --profile web add <пакет>`),
+# затем выберите бандл в профиле. Значения ниже — документированные дефолты;
+# в своём профиле переопределяйте только то, что отличается.
+- insert:
+    - id: dekport-guard
+      name: dsh-dekport-guard
+      config:
+        # Главный выключатель. false (или mode: off) не монтирует ничего:
+        # ни диспетчера, ни ключа, ни файлов аудита.
+        enabled: true
+        # enforce - маскировать запрос и восстанавливать ответ;
+        # audit   - считать совпадения и писать журнал, но отправлять оригинал;
+        # off     - то же, что enabled: false.
+        mode: enforce
+        # true: сбой маскирования блокирует запрос, а не отправляет его открытым.
+        failClosed: true
+        # Восстанавливать оригиналы в ответе модели.
+        restore: true
+        # Добавлять в запрос системную заметку «не переписывай плейсхолдеры».
+        promptHint: true
+        # Секреты короче этого значения не маскируются.
+        minSecretLength: 8
+        # Каталог данных; пусто -> <DSH_HOME>/dekport-guard
+        dir: ''
+        pii:
+          snils: true
+          inn: true
+          ogrn: true
+          ogrnip: true
+          kpp: true
+          bik: true
+          account: true
+          passport: true
+          oms: true
+          phone: true
+          email: true
+          card: true
+          birthdate: true
+          address: true
+          fio: true
+        secrets:
+          apiKeys: true
+          tokens: true
+          passwords: true
+          privateKeys: true
+          secrets: true
+          # Cookie-заголовки шумные и часто ломают запросы — по умолчанию выключены.
+          cookies: false
+        # Значения и регулярки, которые маскировать нельзя.
+        allowlist:
+          values: []
+          patterns: []
+        # Свои термины: маскируются как TERM (литеральное совпадение).
+        dictionary: []
+        # Хосты, чей трафик не трогаем (например, локальный релей).
+        excludeHosts: []
+        # Журнал: <audit.dir или data dir>/audit/YYYY-MM-DD.jsonl
+        # В записях только категория, плейсхолдер, правило и HMAC-отпечаток.
+        audit:
+          enabled: true
+          retentionDays: 90
+          dir: ''

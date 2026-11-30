@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Dekport PII guard">
+  <rect width="64" height="64" rx="14" fill="#E9EFFF"/>
+  <path d="M32 6 L54 13 V31 C54 44 45 54 32 58 C19 54 10 44 10 31 V13 Z"
+        fill="#FFFFFF" stroke="#1F4FD8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M25 20 H32.5 A12 12 0 0 1 32.5 44 H25 Z" fill="#1F4FD8"/>
+  <path d="M30.5 25 H32.5 A7 7 0 0 1 32.5 39 H30.5 Z" fill="#FFFFFF"/>
+</svg>

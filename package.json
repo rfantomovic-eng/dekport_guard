@@ -1,0 +1,54 @@
+{
+  "name": "dsh-dekport-guard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Dekport Guard — маскирование ПДн РФ и секретов в запросах DeepSeek Harness к модели с обратимым восстановлением в ответе.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.mjs",
+    "src",
+    "cordis.patch.yml",
+    "locale",
+    "icon.svg",
+    "README.md",
+    "LICENSE"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=20.19.0",
+    "dsh": ">=0.2.2-rc.1 <0.4.0-0"
+  },
+  "scripts": {
+    "test": "node test/run-all.mjs"
+  },
+  "author": "Dekport",
+  "license": "SEE LICENSE IN LICENSE",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rfantomovic-eng/dekport_guard.git"
+  },
+  "homepage": "https://dekport.ru",
+  "dependencies": {
+    "undici": "7.30.2"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "^4.0.5"
+  },
+  "peerDependenciesMeta": {
+    "@deepseek-ai/cordis": {
+      "optional": true
+    }
+  }
+}
