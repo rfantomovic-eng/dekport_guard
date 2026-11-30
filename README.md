@@ -42,8 +42,10 @@ Cookie-заголовки по умолчанию выключены: они ш�
 
 ## Установка
 
+Репозиторий приватный, поэтому ставим по SSH:
+
 ```bash
-dsh plugin --profile web add github:rfantomovic-eng/dekport_guard
+dsh plugin --profile web add "git+ssh://git@github.com/rfantomovic-eng/dekport_guard.git"
 ```
 
 Либо локально:
