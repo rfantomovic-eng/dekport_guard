@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Dekport PII guard">
-  <rect width="64" height="64" rx="14" fill="#E9EFFF"/>
-  <path d="M32 6 L54 13 V31 C54 44 45 54 32 58 C19 54 10 44 10 31 V13 Z"
-        fill="#FFFFFF" stroke="#1F4FD8" stroke-width="3" stroke-linejoin="round"/>
-  <path d="M25 20 H32.5 A12 12 0 0 1 32.5 44 H25 Z" fill="#1F4FD8"/>
-  <path d="M30.5 25 H32.5 A7 7 0 0 1 32.5 39 H30.5 Z" fill="#FFFFFF"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" rx="112" fill="#F4F7FA"></rect>
+  <g transform="translate(-12,0)">
+    <path fill-rule="evenodd" d="M136 96 H264 C344 96 400 154 400 240 C400 322 336 382 256 418 C176 382 136 322 136 240 Z M190 150 H264 C314 150 350 186 350 240 C350 292 312 328 256 356 C200 328 190 292 190 240 Z" fill="#1A3C63"></path>
+    <circle cx="270" cy="242" r="30" fill="#21B24B"></circle>
+  </g>
 </svg>

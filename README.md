@@ -1,6 +1,16 @@
-# Dekport Guard
+<p align="center">
+  <img src="docs/hero.png" alt="Dekport Guard — обратимое маскирование ПДн и секретов в DeepSeek Harness" width="100%">
+</p>
 
-<img src="docs/icon-256.png" width="96" height="96" alt="Dekport Guard">
+<h1 align="center">Dekport Guard</h1>
+
+<p align="center"><b>Провайдер видит плейсхолдеры. Данные остаются у вас.</b></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/DeepSeek_Harness-0.2.x-1A3C63?style=for-the-badge" alt="DeepSeek Harness 0.2.x">
+  <img src="https://img.shields.io/badge/tests-133_passed-21B24B?style=for-the-badge" alt="133 tests passed">
+  <img src="https://img.shields.io/badge/license-proprietary-6B7C8C?style=for-the-badge" alt="Proprietary">
+</p>
 
 Плагин DeepSeek Harness: **провайдер модели видит плейсхолдеры, а агент,
 инструменты и журнал сессии — настоящие значения**.
@@ -12,6 +22,17 @@ Dekport Guard перехватывает исходящие запросы к м
 
 Это не редактор логов и не прокси: восстановление идёт в теле ответа, в том же
 процессе. Реализация написана командой Dekport с нуля, без стороннего кода.
+
+## Принцип
+
+> **Маскирование на проводе.** Не в промпте, не в логах и не «по договорённости
+> с провайдером» — данные вырезаются из самого HTTP-запроса.
+>
+> **Обратимость.** Агент получает настоящие значения и продолжает работу;
+> модель и всё, что между вами и ею, — только токены.
+>
+> **Ноль инфраструктуры.** Ни прокси, ни sidecar, ни отдельного сервиса:
+> один плагин внутри процесса DSH.
 
 ## Что маскируется
 
