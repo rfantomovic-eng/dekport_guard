@@ -75,7 +75,7 @@ dsh plugin --profile web add dsh-dekport-guard
 Без npm — три запасных пути:
 
 ```bash
-# тarball, без git
+# tarball, без git
 dsh plugin --profile web add https://raw.githubusercontent.com/rfantomovic-eng/dekport_guard/main/dist/dsh-dekport-guard-0.2.1.tgz
 # git-ссылка (нужен git с HTTPS)
 dsh plugin --profile web add https://github.com/rfantomovic-eng/dekport_guard
