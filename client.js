@@ -16,7 +16,7 @@ window.__ModuleLoader__.load({
     const h = React.createElement;
     const API = '/dekport-guard/api';
 
-    const BRAND = '#1A3C63';
+    const BRAND = '#1A3C63'; // используется в hero-обложке README, в UI — currentColor
     const ACCENT = '#21B24B';
     const MUTED = 'rgba(127,127,127,.85)';
     const HAIRLINE = 'rgba(127,127,127,.28)';
@@ -107,7 +107,8 @@ window.__ModuleLoader__.load({
         h('g', { transform: 'translate(-12,0)' },
           h('path', {
             fillRule: 'evenodd',
-            fill: BRAND,
+            // currentColor: на светлой теме — тёмный контур, на тёмной — белый.
+            fill: 'currentColor',
             d: 'M136 96 H264 C344 96 400 154 400 240 C400 322 336 382 256 418 C176 382 136 322 136 240 Z M190 150 H264 C314 150 350 186 350 240 C350 292 312 328 256 356 C200 328 190 292 190 240 Z',
           }),
           h('circle', { cx: 270, cy: 242, r: 30, fill: ACCENT })));

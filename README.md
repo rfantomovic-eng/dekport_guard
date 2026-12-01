@@ -93,6 +93,11 @@ DSH. Первый старт создаёт ключ `~/.dsh/dekport-guard/dekpo
 
 <img src="docs/screenshots/settings-saved.png" width="820" alt="Сохранение настроек">
 
+Тёмная тема поддерживается: контур щита наследует цвет текста, акценты остаются
+фирменными.
+
+<img src="docs/screenshots/settings-dark.png" width="820" alt="Dekport Guard в тёмной теме">
+
 ## Режимы
 
 | Параметр | Смысл |
