@@ -165,6 +165,34 @@ await test('mode audit: провайдер видит оригинал, ауди
   }
 });
 
+await test('promptHint дописывается в system, а не в messages', async () => {
+  let received = '';
+  const { server, port } = await startServer(async (req, res) => {
+    received = await readBody(req);
+    res.writeHead(200, { 'content-type': 'application/json' });
+    res.end('{}');
+  });
+  try {
+    await withGuard({ promptHint: true }, async () => {
+      await fetch(`http://127.0.0.1:${port}/v1/messages`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({
+          model: 'deepseek-flash',
+          system: 'Базовый системный промпт.',
+          messages: [{ role: 'user', content: 'привет' }],
+        }),
+      });
+      const body = JSON.parse(received);
+      assert.match(body.system, /Базовый системный промпт/);
+      assert.match(body.system, /CATEGORY_hex|токены вида/i, 'подсказка должна быть в system');
+      assert.equal(body.messages[0].role, 'user', 'messages не должны получать system-роль');
+    });
+  } finally {
+    server.close();
+  }
+});
+
 await test('uninstall возвращает исходное поведение', async () => {
   let received = '';
   const { server, port } = await startServer(async (req, res) => {

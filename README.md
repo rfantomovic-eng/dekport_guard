@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/DeepSeek_Harness-0.2.x-1A3C63?style=for-the-badge" alt="DeepSeek Harness 0.2.x">
-  <img src="https://img.shields.io/badge/tests-140_passed-21B24B?style=for-the-badge" alt="133 tests passed">
+  <img src="https://img.shields.io/badge/tests-142_passed-21B24B?style=for-the-badge" alt="133 tests passed">
   <img src="https://img.shields.io/badge/license-proprietary-6B7C8C?style=for-the-badge" alt="Proprietary">
 </p>
 
@@ -72,7 +72,7 @@ dsh plugin --profile web add https://github.com/rfantomovic-eng/dekport_guard
 Готовым пакетом, без git:
 
 ```bash
-dsh plugin --profile web add https://raw.githubusercontent.com/rfantomovic-eng/dekport_guard/main/dist/dsh-dekport-guard-0.2.0.tgz
+dsh plugin --profile web add https://raw.githubusercontent.com/rfantomovic-eng/dekport_guard/main/dist/dsh-dekport-guard-0.2.1.tgz
 ```
 
 Из локальной копии:

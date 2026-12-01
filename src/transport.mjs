@@ -200,11 +200,20 @@ function handleBufferedBody(inner, engine, config, opts, handler, url, buffer, b
   }
 
   let bodyForMask = parsed;
-  if (config.promptHint && Array.isArray(parsed.messages)) {
-    bodyForMask = {
-      ...parsed,
-      messages: [{ role: 'system', content: PROMPT_HINT }, ...parsed.messages],
-    };
+  if (config.promptHint) {
+    // Anthropic-совместимый payload держит системный промпт отдельным полем
+    // `system`; вставлять role: "system" внутрь messages там нельзя — строгие
+    // провайдеры такую форму отклоняют. Поэтому в первую очередь дописываем
+    // в system, и только для OpenAI-подобных тел (без system) — сообщением.
+    if (typeof parsed.system === 'string' && parsed.system.length > 0) {
+      bodyForMask = { ...parsed, system: `${parsed.system}\n\n${PROMPT_HINT}` };
+    } else if (Array.isArray(parsed.system)) {
+      bodyForMask = { ...parsed, system: [...parsed.system, { type: 'text', text: PROMPT_HINT }] };
+    } else if (Object.prototype.hasOwnProperty.call(parsed, 'system')) {
+      bodyForMask = { ...parsed, system: PROMPT_HINT };
+    } else if (Array.isArray(parsed.messages)) {
+      bodyForMask = { ...parsed, messages: [{ role: 'system', content: PROMPT_HINT }, ...parsed.messages] };
+    }
   }
 
   let masked;

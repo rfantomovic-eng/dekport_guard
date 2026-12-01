@@ -83,6 +83,24 @@ await test('maskBody не трогает ключи объектов', () => {
   assert.equal(result.body['7707083893'].includes('7707083893'), false);
 });
 
+await test('reasoning-блоки не маскируются', () => {
+  const engine = createEngine({ key, detectorSet: stubDetectors, config: baseConfig });
+  const body = {
+    messages: [{
+      role: 'assistant',
+      content: [
+        { type: 'thinking', thinking: 'проверяю ИНН 7707083893', signature: 'sig-abc' },
+        { type: 'text', text: 'ИНН 7707083893' },
+      ],
+    }],
+  };
+  const result = engine.maskBody(body);
+  const blocks = result.body.messages[0].content;
+  assert.equal(blocks[0].thinking, 'проверяю ИНН 7707083893', 'thinking не должен меняться');
+  assert.equal(blocks[0].signature, 'sig-abc', 'подпись не должна меняться');
+  assert.equal(blocks[1].text.includes('7707083893'), false, 'обычный текст маскируется');
+});
+
 await test('allowlist.values запрещает маскирование', () => {
   const config = normalizeConfig({ allowlist: { values: ['7707083893'], patterns: [] } });
   const engine = createEngine({ key, detectorSet: stubDetectors, config });

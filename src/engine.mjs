@@ -17,6 +17,13 @@ export class MaskError extends Error {
 }
 
 const HEX_LENGTHS = [8, 10, 12, 16];
+
+// Поля reasoning-блоков: провайдер проверяет подпись, поэтому их текст
+// и подпись не трогаем — иначе запрос может быть отклонён.
+const SKIP_KEYS = new Set([
+  'thinking', 'signature', 'redacted_thinking', 'reasoning',
+  'reasoning_content', 'encrypted_content',
+]);
 const PLACEHOLDER_PARTS = /^\[\[([A-Z]{2,12})_([0-9a-f]{8,16})\]\]$/;
 
 /** Разрешение пересечений: длиннее → левее → раньше в списке. */
@@ -54,7 +61,9 @@ function mapStrings(value, transform) {
   if (Array.isArray(value)) return value.map((item) => mapStrings(item, transform));
   if (value && typeof value === 'object') {
     const next = {};
-    for (const [key, item] of Object.entries(value)) next[key] = mapStrings(item, transform);
+    for (const [key, item] of Object.entries(value)) {
+      next[key] = SKIP_KEYS.has(key) ? item : mapStrings(item, transform);
+    }
     return next;
   }
   return value;
