@@ -63,6 +63,18 @@ Cookie-заголовки по умолчанию выключены: они ш�
 
 ## Установка
 
+Ссылкой на репозиторий — **без слэша на конце**:
+
+```bash
+dsh plugin --profile web add https://github.com/rfantomovic-eng/dekport_guard
+```
+
+Готовым пакетом, без git:
+
+```bash
+dsh plugin --profile web add https://raw.githubusercontent.com/rfantomovic-eng/dekport_guard/main/dist/dsh-dekport-guard-0.2.0.tgz
+```
+
 Из локальной копии:
 
 ```bash
