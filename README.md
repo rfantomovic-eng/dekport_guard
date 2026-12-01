@@ -8,7 +8,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/DeepSeek_Harness-0.2.x-1A3C63?style=for-the-badge" alt="DeepSeek Harness 0.2.x">
-  <img src="https://img.shields.io/badge/tests-133_passed-21B24B?style=for-the-badge" alt="133 tests passed">
+  <img src="https://img.shields.io/badge/tests-140_passed-21B24B?style=for-the-badge" alt="133 tests passed">
   <img src="https://img.shields.io/badge/license-proprietary-6B7C8C?style=for-the-badge" alt="Proprietary">
 </p>
 
@@ -78,6 +78,20 @@ dsh plugin --profile web add github:rfantomovic-eng/dekport_guard
 
 После установки выберите бандл `dsh-dekport-guard` в профиле и перезапустите
 DSH. Первый старт создаёт ключ `~/.dsh/dekport-guard/dekport-guard.key` (0600).
+
+## Настройки в интерфейсе
+
+Плагин добавляет страницу **Settings → Dekport Guard**: режим работы, тумблеры
+категорий, allowlist, словарь терминов, проверка текста и последние записи
+журнала. Сохранение идёт через штатный `configEditor` DSH: строка профиля
+обновляется, плагин перезапускается, конфигурация действует сразу — без
+перезапуска всего DSH.
+
+<img src="docs/screenshots/settings-top.png" width="820" alt="Настройки Dekport Guard: режим и категории">
+
+<img src="docs/screenshots/settings-preview.png" width="820" alt="Проверка маскирования на демо-строке">
+
+<img src="docs/screenshots/settings-saved.png" width="820" alt="Сохранение настроек">
 
 ## Режимы
 

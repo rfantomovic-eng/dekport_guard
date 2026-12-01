@@ -16,6 +16,9 @@ import {
 import { createDetectorSet } from './src/detect/index.mjs';
 import { createEngine } from './src/engine.mjs';
 import { keyFingerprint, loadKey } from './src/key.mjs';
+import {
+  createSettingsHandler, describeCategories, readRecentAudit, registerSettingsRoute,
+} from './src/settings-api.mjs';
 import { installDispatcher } from './src/transport.mjs';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8'));
@@ -262,6 +265,57 @@ export async function apply(ctx, config) {
         if (result?.removed > 0) logger.info(`dekport-guard audit: удалено ${result.removed} старых файлов`);
       }).catch(() => {});
     }
+
+    state.saveConfig = async (patch) => {
+      const editor = typeof ctx.get === 'function' ? ctx.get('configEditor') : undefined;
+      const entry = ctx.fiber?.entry;
+      if (!editor || typeof editor.edit !== 'function' || entry === undefined) {
+        throw new Error('сохранение конфигурации недоступно в этой композиции');
+      }
+      await editor.edit(entry, (current) => {
+        const base = current && typeof current === 'object' ? current : {};
+        const next = { ...base, ...patch };
+        if (patch.pii) next.pii = { ...(base.pii ?? {}), ...patch.pii };
+        if (patch.secrets) next.secrets = { ...(base.secrets ?? {}), ...patch.secrets };
+        if (patch.allowlist) next.allowlist = { ...(base.allowlist ?? {}), ...patch.allowlist };
+        if (Object.prototype.hasOwnProperty.call(patch, 'dictionary')) next.dictionary = patch.dictionary;
+        return next;
+      });
+      return { restarting: true };
+    };
+
+    state.getSettings = async () => ({
+      version,
+      config: state.config,
+      categories: describeCategories(state.config),
+      key: { source: state.keyInfo.source, fingerprint: keyFingerprint(state.keyInfo.key) },
+      audit: {
+        enabled: Boolean(state.audit),
+        dir: state.audit?.dir ?? resolveAuditDir(state.config),
+        retentionDays: state.config.audit.retentionDays,
+        stats: state.audit?.stats ?? { total: 0, byCategory: {} },
+        recent: state.audit ? await readRecentAudit(state.audit.dir) : [],
+      },
+      dataDir: state.dataDir,
+    });
+
+    state.preview = async (text) => {
+      const result = state.engine.maskText(String(text ?? ''));
+      return {
+        masked: result.masked.slice(0, 8000),
+        placeholders: result.stats.map((item) => ({
+          category: item.category, placeholder: item.placeholder, rule: item.rule, occurrences: item.occurrences,
+        })),
+      };
+    };
+
+    const settingsHandler = createSettingsHandler({
+      getState: () => state.getSettings(),
+      saveConfig: (patch) => state.saveConfig(patch),
+      preview: (text) => state.preview(text),
+      logger,
+    });
+    registerSettingsRoute(ctx, settingsHandler, logger);
 
     registerTools(ctx, state, logger);
     logger.info(`dekport-guard: маскирование включено (mode=${normalized.mode}, failClosed=${normalized.failClosed}, restore=${normalized.restore})`);

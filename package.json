@@ -1,6 +1,6 @@
 {
   "name": "dsh-dekport-guard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "Dekport Guard — маскирование ПДн РФ и секретов в запросах DeepSeek Harness к модели с обратимым восстановлением в ответе.",
   "type": "module",
@@ -10,10 +10,12 @@
     "./cordis.patch.yml": "./cordis.patch.yml",
     "./package.json": "./package.json",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./client": "./client.js"
   },
   "files": [
     "index.mjs",
+    "client.js",
     "src",
     "cordis.patch.yml",
     "locale",
@@ -24,6 +26,13 @@
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
     }
   },
   "engines": {
