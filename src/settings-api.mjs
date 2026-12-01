@@ -66,6 +66,12 @@ export function pickEditableConfig(input) {
   if (Array.isArray(source.dictionary)) {
     out.dictionary = source.dictionary.filter((item) => typeof item === 'string' && item.trim() !== '').slice(0, 500);
   }
+  if (Array.isArray(source.excludeHosts)) {
+    out.excludeHosts = source.excludeHosts
+      .filter((item) => typeof item === 'string' && item.trim() !== '')
+      .map((item) => item.trim().toLowerCase())
+      .slice(0, 200);
+  }
   return out;
 }
 

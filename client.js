@@ -159,6 +159,7 @@ window.__ModuleLoader__.load({
           secrets: { ...config.secrets },
           allowlistText: (config.allowlist?.values ?? []).join('\n'),
           dictionaryText: (config.dictionary ?? []).join('\n'),
+          excludeHostsText: (config.excludeHosts ?? []).join('\n'),
         });
       }, [data]);
 
@@ -172,11 +173,12 @@ window.__ModuleLoader__.load({
 
       const dirty = JSON.stringify({
         mode: draft.mode, pii: draft.pii, secrets: draft.secrets,
-        allowlist: draft.allowlistText, dictionary: draft.dictionaryText,
+        allowlist: draft.allowlistText, dictionary: draft.dictionaryText, hosts: draft.excludeHostsText,
       }) !== JSON.stringify({
         mode: data.config.mode, pii: data.config.pii, secrets: data.config.secrets,
         allowlist: (data.config.allowlist?.values ?? []).join('\n'),
         dictionary: (data.config.dictionary ?? []).join('\n'),
+        hosts: (data.config.excludeHosts ?? []).join('\n'),
       });
 
       const save = async () => {
@@ -193,6 +195,7 @@ window.__ModuleLoader__.load({
                 secrets: draft.secrets,
                 allowlistValues: draft.allowlistText.split('\n').map((line) => line.trim()).filter(Boolean),
                 dictionary: draft.dictionaryText.split('\n').map((line) => line.trim()).filter(Boolean),
+                excludeHosts: draft.excludeHostsText.split('\n').map((line) => line.trim()).filter(Boolean),
               },
             }),
           });
@@ -276,6 +279,14 @@ window.__ModuleLoader__.load({
           })),
 
         h('section', { style: styles.card },
+          h('h2', { style: styles.cardTitle }, 'Хосты без маскирования'),
+          h('div', { style: styles.note }, 'Хосты, чей трафик не трогаем, — по одному в строке. Например, локальный релей.'),
+          h('textarea', {
+            style: styles.textarea, value: draft.excludeHostsText, spellCheck: false,
+            onChange: (event) => setDraft({ ...draft, excludeHostsText: event.target.value }),
+          })),
+
+        h('section', { style: styles.card },
           h('h2', { style: styles.cardTitle }, 'Проверка'),
           h('div', { style: { display: 'flex', gap: '10px', alignItems: 'center' } },
             h('input', {
@@ -314,6 +325,7 @@ window.__ModuleLoader__.load({
               secrets: { ...data.config.secrets },
               allowlistText: (data.config.allowlist?.values ?? []).join('\n'),
               dictionaryText: (data.config.dictionary ?? []).join('\n'),
+              excludeHostsText: (data.config.excludeHosts ?? []).join('\n'),
             }),
           }, 'Сбросить'),
           dirty && h('span', { style: styles.note }, 'Есть несохранённые изменения')),

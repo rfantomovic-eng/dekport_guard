@@ -121,6 +121,7 @@ await test('pickEditableConfig отбрасывает мусор', () => {
     secrets: { cookies: true },
     allowlistValues: ['a', '', 42],
     dictionary: ['Проект', null],
+    excludeHosts: [' Local.Relay ', '', 42],
     __proto__: { polluted: true },
   });
   assert.equal(patch.mode, 'off');
@@ -130,6 +131,7 @@ await test('pickEditableConfig отбрасывает мусор', () => {
   assert.deepEqual(patch.secrets, { cookies: true });
   assert.deepEqual(patch.allowlist.values, ['a']);
   assert.deepEqual(patch.dictionary, ['Проект']);
+  assert.deepEqual(patch.excludeHosts, ['local.relay']);
 });
 
 await test('apply регистрирует маршрут и сохраняет через configEditor', async () => {

@@ -76,7 +76,7 @@ dsh plugin --profile web add dsh-dekport-guard
 
 ```bash
 # tarball, без git
-dsh plugin --profile web add https://raw.githubusercontent.com/rfantomovic-eng/dekport_guard/main/dist/dsh-dekport-guard-0.2.1.tgz
+dsh plugin --profile web add https://raw.githubusercontent.com/rfantomovic-eng/dekport_guard/main/dist/dsh-dekport-guard-0.2.2.tgz
 # git-ссылка (нужен git с HTTPS)
 dsh plugin --profile web add https://github.com/rfantomovic-eng/dekport_guard
 # локальная копия
@@ -89,8 +89,8 @@ DSH. Первый старт создаёт ключ `~/.dsh/dekport-guard/dekpo
 ## Настройки в интерфейсе
 
 Плагин добавляет страницу **Settings → Dekport Guard**: режим работы, тумблеры
-категорий, allowlist, словарь терминов, проверка текста и последние записи
-журнала. Сохранение идёт через штатный `configEditor` DSH: строка профиля
+категорий, allowlist, словарь терминов, хосты без маскирования, проверка
+текста и последние записи журнала. Сохранение идёт через штатный `configEditor` DSH: строка профиля
 обновляется, плагин перезапускается, конфигурация действует сразу — без
 перезапуска всего DSH.
 
