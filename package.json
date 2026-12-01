@@ -1,7 +1,6 @@
 {
   "name": "dsh-dekport-guard",
   "version": "0.2.0",
-  "private": true,
   "description": "Dekport Guard — маскирование ПДн РФ и секретов в запросах DeepSeek Harness к модели с обратимым восстановлением в ответе.",
   "type": "module",
   "main": "./index.mjs",
@@ -59,5 +58,22 @@
     "@deepseek-ai/cordis": {
       "optional": true
     }
-  }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "dekport",
+    "pii",
+    "redaction",
+    "privacy",
+    "russia",
+    "152-fz",
+    "snils",
+    "inn",
+    "secrets"
+  ]
 }
