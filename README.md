@@ -63,21 +63,23 @@ Cookie-заголовки по умолчанию выключены: они ш�
 
 ## Установка
 
-Ссылкой на репозиторий — **без слэша на конце**:
+Из npm, как обычный плагин:
 
 ```bash
-dsh plugin --profile web add https://github.com/rfantomovic-eng/dekport_guard
+dsh plugin --profile web add dsh-dekport-guard
 ```
 
-Готовым пакетом, без git:
+Дальше обновление — кнопкой **Update** в Plugins (когда выйдет новая версия) или
+вручную: `dsh plugin --profile web add dsh-dekport-guard@<версия>`.
+
+Без npm — три запасных пути:
 
 ```bash
+# тarball, без git
 dsh plugin --profile web add https://raw.githubusercontent.com/rfantomovic-eng/dekport_guard/main/dist/dsh-dekport-guard-0.2.1.tgz
-```
-
-Из локальной копии:
-
-```bash
+# git-ссылка (нужен git с HTTPS)
+dsh plugin --profile web add https://github.com/rfantomovic-eng/dekport_guard
+# локальная копия
 dsh plugin --profile web add file:/path/to/dekport-guard
 ```
 
