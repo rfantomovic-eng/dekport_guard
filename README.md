@@ -63,17 +63,10 @@ Cookie-заголовки по умолчанию выключены: они ш�
 
 ## Установка
 
-Репозиторий приватный, а pnpm ходит в GitHub по HTTPS без ваших SSH-ключей —
-поэтому ставим из локальной копии:
+Из локальной копии:
 
 ```bash
 dsh plugin --profile web add file:/path/to/dekport-guard
-```
-
-Если репозиторий сделать публичным, сработает и установка прямо с GitHub:
-
-```bash
-dsh plugin --profile web add github:rfantomovic-eng/dekport_guard
 ```
 
 После установки выберите бандл `dsh-dekport-guard` в профиле и перезапустите
